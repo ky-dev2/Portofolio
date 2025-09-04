@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portofolio - Fadhillah Dzaki Nasrullah</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <!-- Font Awesome CDN -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    /* ========== GLOBAL ========== */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #fdfefe;
+      color: #333;
+      line-height: 1.6;
+      scroll-behavior: smooth;
+    }
+    a { text-decoration: none; color: inherit; }
+    h1, h2 { color: #2d4059; }
+    section { padding: 70px 20px; }
+
+    /* Animasi muncul */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+    .fade-in.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ========== NAVBAR ========== */
+    nav {
+      position: fixed; top: 0; left: 0; width: 100%;
+      background: rgba(173, 216, 230, 0.9); 
+      backdrop-filter: blur(10px);
+      border-bottom: 2px solid rgba(0,0,0,0.05);
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 15px 20px; z-index: 1000;
+      transition: background 0.3s ease;
+    }
+    nav.scrolled { background: rgba(135, 206, 250, 0.95); }
+    nav .logo { font-size: 1.2em; font-weight: 600; color: #2d4059; }
+    nav ul { list-style: none; display: flex; gap: 15px; }
+    nav ul li a { color: #2d4059; font-weight: 500; transition: 0.3s; }
+    nav ul li a:hover { color: #ff6b6b; }
+    .menu-toggle { display: none; font-size: 1.5em; cursor: pointer; }
+
+    /* ========== HERO ========== */
+    .hero {
+      display: flex; flex-direction: column; justify-content: center; align-items: center;
+      height: 100vh; text-align: center;
+      background: linear-gradient(to bottom right, #d4fcf5, #fff0f5);
+      padding-top: 70px;
+    }
+    .hero h1 { font-size: 2.2em; margin-bottom: 15px; }
+    .hero p { font-size: 1.1em; max-width: 600px; }
+
+    /* ========== ABOUT ========== */
+    #tentang {
+      background: #fffaf0;
+      border-radius: 15px;
+      margin: 20px;
+      padding: 30px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    }
+    #tentang h2 { margin-bottom: 15px; }
+
+    /* ========== PROJECTS ========== */
+    .projects {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+    .project-card {
+      background: #ffffff; padding: 20px; border-radius: 12px;
+      box-shadow: 0 6px 12px rgba(0,0,0,0.08);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .project-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 18px rgba(0,0,0,0.12);
+    }
+    .project-card h3 { margin-bottom: 10px; color: #007f91; }
+
+    /* ========== CONTACT ========== */
+    .contact-email {
+      text-align:center; 
+      margin-top:20px;
+    }
+    .contact-email a {
+      font-size:1.2em; 
+      color:#2d4059; 
+      display:inline-flex; 
+      align-items:center; 
+      gap:10px;
+    }
+    .contact-email i { font-size:1.5em; color:#ff6b6b; }
+
+    /* ========== FOOTER ========== */
+    footer {
+      text-align: center; padding: 20px; background: #d4fcf5; color: #2d4059;
+      margin-top: 40px;
+    }
+    .socials a { margin: 0 10px; color: #2d4059; font-weight: 600; }
+
+    /* ========== RESPONSIVE ========== */
+    @media (max-width: 600px) {
+      nav ul {
+        flex-direction: column; background: rgba(173, 216, 230, 0.95);
+        position: absolute; top: 60px; right: 0; display: none; padding: 15px;
+        border-radius: 0 0 10px 10px;
+      }
+      nav ul.show { display: flex; }
+      .menu-toggle { display: block; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav>
+    <div class="logo">Fadhillah Dzaki</div>
+    <div class="menu-toggle">☰</div>
+    <ul>
+      <li><a href="#home">Home</a></li>
+      <li><a href="#tentang">Tentang</a></li>
+      <li><a href="#proyek">Proyek</a></li>
+      <li><a href="#kontak">Kontak</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section id="home" class="hero fade-in">
+    <h1>Halo, Saya Fadhillah Dzaki Nasrullah</h1>
+    <p>Pelajar SMP yang ingin menjadi AI Engineer, Full Stack Developer, dan Game Developer. Awalnya coba-coba ngoding, tapi malah ketagihan dan penasaran dengan dunia teknologi.</p>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="tentang" class="fade-in">
+    <h2>Tentang Saya</h2>
+    <p>Saya mulai belajar ngoding dari coba-coba kecil, ternyata seru banget! Dari situ saya ingin mendalami dunia teknologi, khususnya AI, pengembangan web, dan pembuatan game. Bagi saya, ngoding bukan hanya belajar, tapi juga petualangan untuk masa depan.</p>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="proyek" class="fade-in">
+    <h2>Proyek</h2>
+    <div class="projects">
+      <div class="project-card fade-in">
+        <h3>Website Catatan</h3>
+        <p>Aplikasi web sederhana untuk menulis dan menyimpan catatan secara online.</p>
+        <a href="https://note-phi.vercel.app/" target="_blank" style="color:#4f46e5; font-weight:600;">
+          🔗 Lihat Website
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="kontak" class="fade-in">
+    <h2>Kontak</h2>
+    <div class="contact-email">
+      <a href="mailto:yab9145@gmail.com">
+        <i class="fas fa-envelope"></i> yab9145@gmail.com
+      </a>
+    </div>
+    <div class="socials" style="margin-top:20px;">
+      <a href="https://github.com/ky-dev2">GitHub</a> |
+      <a href="https://www.youtube.com/@Tatsujin_Hensh%C5%AB">YouTube</a> |
+      <a href="https://www.instagram.com/kycihuyy1?igsh=MXNjODR2d3N4Z2hoOQ==">Instagram</a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>&copy; 2025 Fadhillah Dzaki Nasrullah. Semua hak dilindungi.</p>
+  </footer>
+
+  <script>
+    // Toggle menu di HP
+    const toggle = document.querySelector(".menu-toggle");
+    const navMenu = document.querySelector("nav ul");
+    toggle.addEventListener("click", () => {
+      navMenu.classList.toggle("show");
+    });
+
+    // Navbar background berubah saat scroll
+    window.addEventListener("scroll", () => {
+      document.querySelector("nav").classList.toggle("scrolled", window.scrollY > 50);
+    });
+
+    // Animasi fade-in saat scroll
+    const faders = document.querySelectorAll('.fade-in');
+    const appearOptions = { threshold: 0.2, rootMargin: "0px 0px -50px 0px" };
+    const appearOnScroll = new IntersectionObserver(function(entries, observer) {
+      entries.forEach(entry => {
+        if(entry.isIntersecting){
+          entry.target.classList.add('show');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, appearOptions);
+    faders.forEach(fader => { appearOnScroll.observe(fader); });
+  </script>
+</body>
+</html>
